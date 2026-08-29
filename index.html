@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미연시 스타일 와이드 위젯 - 링크 적용</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+            padding: 4px 8px;
+        }
+
+        .visual-novel-card {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 12px 18px;
+            box-shadow: 
+                0 8px 24px rgba(255, 182, 193, 0.22),
+                0 3px 8px rgba(255, 117, 140, 0.08),
+                inset 0 0 0 1.5px rgba(255, 222, 228, 0.7);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .top-row {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #ff6b8b 0%, #ff8ea6 50%, #ffb1c1 100%);
+            padding: 4px 12px;
+            border-radius: 30px;
+            color: white;
+            box-shadow: 0 3px 8px rgba(255, 107, 139, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .name {
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .level {
+            font-size: 10.5px;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 1px 7px;
+            border-radius: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .dialog-box {
+            background: linear-gradient(180deg, #ffffff 0%, #fff9fa 100%);
+            border: 1.5px solid #ffccd5;
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: #2b2b2b;
+            font-size: 14px;
+            line-height: 1.4;
+            box-shadow: 0 2px 8px rgba(255, 182, 193, 0.08);
+            word-break: keep-all;
+        }
+
+        .dialog-text {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+        }
+
+        .dialog-icon {
+            color: #ff5277;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .options-section {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .menu-title {
+            font-size: 11.5px;
+            color: #ff5277;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            letter-spacing: -0.2px;
+            margin-left: 2px;
+        }
+
+        .menu-title b {
+            font-weight: 800;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 1.5px solid #ffb6c1;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #444444;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            box-shadow: 0 2px 6px rgba(255, 182, 193, 0.1);
+            text-align: left;
+            word-break: keep-all;
+            white-space: nowrap;
+        }
+
+        .option-btn:hover {
+            background: linear-gradient(135deg, #ff6b8b 0%, #ff8ea6 100%);
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(255, 107, 139, 0.35);
+        }
+
+        .arrow {
+            margin-right: 6px;
+            font-size: 11px;
+            color: #ff5277;
+            transition: color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .option-btn:hover .arrow {
+            color: #ffffff;
+        }
+
+        @media (max-width: 520px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            .option-btn {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="visual-novel-card">
+        <div class="top-row">
+            <div class="header-box">
+                <span class="name">키샤</span>
+                <span class="level">Lv.999</span>
+            </div>
+        </div>
+        
+        <div class="dialog-box">
+            <div class="dialog-text">
+                <span class="dialog-icon">✦</span>
+                <span>체육관에 있는 [코즈메 켄마]를 발견했다!</span>
+            </div>
+        </div>
+        
+        <div class="options-section">
+            <div class="menu-title">✦ 선택지에 따라 <b>무기력</b> 정도가 달라질 수 있습니다.</div>
+            <div class="options-grid">
+                <a href="https://youtu.be/px-crdXEij0?si=xUdZPNjbPwHW8M0i" target="_blank" class="option-btn">
+                    <span class="arrow">❥</span> 말을 걸어볼까?
+                </a>
+                <a href="https://youtu.be/cHaZS_aQfdU?si=0NMUiO3-EmFQzojc" target="_blank" class="option-btn">
+                    <span class="arrow">❥</span> 게임기를 빼앗는 게 좋겠다
+                </a>
+                <a href="https://youtu.be/_IT83Y_HcAw?si=siVLjMOAqDn1sF_H" target="_blank" class="option-btn">
+                    <span class="arrow">❥</span> 무시하자
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
